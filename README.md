@@ -19,6 +19,32 @@ Then visit <http://localhost:5173>.
 Data is stored in `localStorage` under keys `fb.forms` and `fb.submissions`. Clear
 site data to reset.
 
+## The MCP server
+
+A tiny MCP server lives in `mcp-server/` and exposes the project's workflow
+skills (currently just `creating-a-new-field-type`) to Claude Code and any
+other MCP client. Setup:
+
+```bash
+cd mcp-server
+npm install
+npm run build
+```
+
+`.mcp.json` at the repo root points Claude Code at `mcp-server/dist/index.js`,
+so the server is discovered automatically on session start. The server exposes
+two tools:
+
+- `form-builder:list_skills` — returns metadata for all skills in
+  `.mcp/form-builder-server/skills/*.md`.
+- `form-builder:get_skill` — returns the full markdown body of a named skill.
+
+The server tails the skills directory on every tool call, so editing a skill
+`.md` takes effect without restarting the server.
+
+See `mcp-server/README.md` for the full story including the Skills-over-MCP
+protocol status note.
+
 ## The conventions a Skill needs to teach
 
 These are the rules an AI agent **will not guess** from reading the code alone.
