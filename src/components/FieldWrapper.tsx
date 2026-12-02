@@ -25,6 +25,7 @@ const MESSAGES: Record<string, string> = {
   NUMBER_TOO_LARGE: 'Value is above the maximum',
   MAX_LENGTH_EXCEEDED: 'Too long',
   NAN: 'Enter a number',
+  INVALID_PHONE: 'Enter a valid phone number',
 };
 
 export function FieldWrapper({
