@@ -70,7 +70,8 @@ button[disabled] {
 
 input[type='text'],
 input[type='email'],
-input[type='number'] {
+input[type='number'],
+select {
   background: var(--panel);
   border: 1px solid var(--border);
   color: var(--text);
@@ -79,9 +80,23 @@ input[type='number'] {
   font-size: 14px;
   width: 100%;
 }
-input:focus {
+input:focus,
+select:focus {
   outline: 2px solid var(--focus);
   outline-offset: 1px;
+}
+
+.currency-input {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.currency-input input[type='number'] {
+  flex: 1;
+}
+.currency-input select {
+  width: auto;
+  min-width: 80px;
 }
 
 .page {
