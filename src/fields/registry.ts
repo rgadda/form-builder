@@ -24,6 +24,15 @@ import { validateNumberField } from './NumberField/NumberField.validator';
 import { NumberFieldRenderer } from './NumberField/NumberField.renderer';
 import { NumberFieldConfigPanel } from './NumberField/NumberField.config';
 
+import {
+  createDefaultCurrencyConfig,
+  type CurrencyConfig,
+  type CurrencyValue,
+} from './Currency/Currency.schema';
+import { validateCurrency } from './Currency/Currency.validator';
+import { CurrencyRenderer } from './Currency/Currency.renderer';
+import { CurrencyConfigPanel } from './Currency/Currency.config';
+
 const shortTextDef: FieldDefinition<ShortTextConfig, string> = {
   kind: 'short-text',
   displayName: 'Short text',
@@ -54,6 +63,19 @@ const numberDef: FieldDefinition<NumberFieldConfig, number | ''> = {
   formatForDisplay: (value) => (value === '' || value === undefined ? '' : String(value)),
 };
 
+const currencyDef: FieldDefinition<CurrencyConfig, CurrencyValue> = {
+  kind: 'currency',
+  displayName: 'Currency',
+  createDefault: () => createDefaultCurrencyConfig(crypto.randomUUID()),
+  validator: validateCurrency,
+  Renderer: CurrencyRenderer,
+  ConfigPanel: CurrencyConfigPanel,
+  formatForDisplay: (value) =>
+    !value || value.amount === '' || value.amount === undefined
+      ? ''
+      : `${value.amount} ${value.currency}`,
+};
+
 // The registry erases the generic parameters of each FieldDefinition on
 // purpose — callers index by kind and treat the result opaquely. Any type
 // specificity needed inside a definition's own code is preserved by its own
@@ -64,6 +86,7 @@ const REGISTRY: Record<FieldKind, ErasedFieldDefinition> = {
   'short-text': shortTextDef as unknown as ErasedFieldDefinition,
   email: emailDef as unknown as ErasedFieldDefinition,
   number: numberDef as unknown as ErasedFieldDefinition,
+  currency: currencyDef as unknown as ErasedFieldDefinition,
 };
 
 export function getFieldDefinition(kind: FieldKind): ErasedFieldDefinition {
