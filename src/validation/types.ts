@@ -12,7 +12,8 @@ export type ValidationCode =
   | 'NUMBER_TOO_SMALL'
   | 'NUMBER_TOO_LARGE'
   | 'MAX_LENGTH_EXCEEDED'
-  | 'NAN';
+  | 'NAN'
+  | 'CURRENCY_INVALID';
 
 export type ValidationResult =
   | { ok: true }
