@@ -1,0 +1,268 @@
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --panel-2: #1f232c;
+  --border: #2a2f3a;
+  --text: #e6e9ef;
+  --muted: #8a93a6;
+  --accent: #7c9cff;
+  --danger: #ff6b6b;
+  --success: #53d58a;
+  --focus: #9fb5ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+button:hover {
+  border-color: var(--accent);
+}
+button.danger {
+  color: var(--danger);
+  border-color: transparent;
+  background: transparent;
+}
+button.danger:hover {
+  border-color: var(--danger);
+}
+button.small {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='number'] {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 100%;
+}
+input:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 12px;
+}
+.success {
+  color: var(--success);
+}
+
+.form-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.form-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background: var(--panel);
+}
+.form-title {
+  font-weight: 600;
+  font-size: 16px;
+}
+.row-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Builder layout */
+.builder {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.builder-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+.title-input {
+  flex: 1;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  font-size: 18px !important;
+  font-weight: 600;
+}
+.title-input:hover {
+  border-color: var(--border) !important;
+}
+.builder-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr 320px;
+  flex: 1;
+  overflow: hidden;
+}
+.palette,
+.config-panel {
+  padding: 16px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+.config-panel {
+  border-right: none;
+  border-left: 1px solid var(--border);
+}
+.palette h3,
+.config-panel h3 {
+  margin-top: 0;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.palette button {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 8px;
+}
+.config-panel label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.config-panel label input[type='checkbox'] {
+  margin-right: 6px;
+}
+.canvas {
+  padding: 24px;
+  overflow-y: auto;
+}
+.canvas-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.canvas-item:hover {
+  border-color: var(--accent);
+}
+.canvas-item.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+
+/* Runtime */
+.runtime form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 20px;
+}
+.field-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.required-marker {
+  color: var(--danger);
+}
+.field-error {
+  color: var(--danger);
+  font-size: 12px;
+}
+
+/* Responses */
+.responses-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+.responses-table th,
+.responses-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.responses-table th {
+  color: var(--muted);
+  font-weight: 500;
+}
