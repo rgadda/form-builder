@@ -70,7 +70,8 @@ button[disabled] {
 
 input[type='text'],
 input[type='email'],
-input[type='number'] {
+input[type='number'],
+textarea {
   background: var(--panel);
   border: 1px solid var(--border);
   color: var(--text);
@@ -79,7 +80,12 @@ input[type='number'] {
   font-size: 14px;
   width: 100%;
 }
-input:focus {
+textarea {
+  font-family: inherit;
+  resize: vertical;
+}
+input:focus,
+textarea:focus {
   outline: 2px solid var(--focus);
   outline-offset: 1px;
 }

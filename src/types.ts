@@ -1,9 +1,10 @@
 import type { BaseFieldConfig } from './fields/types';
 import type { ShortTextConfig } from './fields/ShortText/ShortText.schema';
+import type { LongTextConfig } from './fields/LongText/LongText.schema';
 import type { EmailConfig } from './fields/Email/Email.schema';
 import type { NumberFieldConfig } from './fields/NumberField/NumberField.schema';
 
-export type FieldConfig = ShortTextConfig | EmailConfig | NumberFieldConfig;
+export type FieldConfig = ShortTextConfig | LongTextConfig | EmailConfig | NumberFieldConfig;
 
 export type { BaseFieldConfig };
 

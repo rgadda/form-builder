@@ -11,6 +11,14 @@ import { validateShortText } from './ShortText/ShortText.validator';
 import { ShortTextRenderer } from './ShortText/ShortText.renderer';
 import { ShortTextConfigPanel } from './ShortText/ShortText.config';
 
+import {
+  createDefaultLongTextConfig,
+  type LongTextConfig,
+} from './LongText/LongText.schema';
+import { validateLongText } from './LongText/LongText.validator';
+import { LongTextRenderer } from './LongText/LongText.renderer';
+import { LongTextConfigPanel } from './LongText/LongText.config';
+
 import { createDefaultEmailConfig, type EmailConfig } from './Email/Email.schema';
 import { validateEmail } from './Email/Email.validator';
 import { EmailRenderer } from './Email/Email.renderer';
@@ -31,6 +39,15 @@ const shortTextDef: FieldDefinition<ShortTextConfig, string> = {
   validator: validateShortText,
   Renderer: ShortTextRenderer,
   ConfigPanel: ShortTextConfigPanel,
+};
+
+const longTextDef: FieldDefinition<LongTextConfig, string> = {
+  kind: 'long-text',
+  displayName: 'Long text',
+  createDefault: () => createDefaultLongTextConfig(crypto.randomUUID()),
+  validator: validateLongText,
+  Renderer: LongTextRenderer,
+  ConfigPanel: LongTextConfigPanel,
 };
 
 const emailDef: FieldDefinition<EmailConfig, string> = {
@@ -59,6 +76,7 @@ type ErasedFieldDefinition = FieldDefinition<never, never>;
 
 const REGISTRY: Record<FieldKind, ErasedFieldDefinition> = {
   'short-text': shortTextDef as unknown as ErasedFieldDefinition,
+  'long-text': longTextDef as unknown as ErasedFieldDefinition,
   email: emailDef as unknown as ErasedFieldDefinition,
   number: numberDef as unknown as ErasedFieldDefinition,
 };
