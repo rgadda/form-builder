@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getForm, listSubmissions } from '../storage/localStorage';
-import type { Form, Submission } from '../types';
+import { getFieldDefinition } from '../fields/registry';
+import type { FieldConfig, Form, Submission } from '../types';
 
 export function Responses() {
   const { id } = useParams<{ id: string }>();
@@ -37,9 +38,14 @@ export function Responses() {
             {submissions.map((s) => (
               <tr key={s.id}>
                 <td>{new Date(s.submittedAt).toLocaleString()}</td>
-                {form.fields.map((f) => (
-                  <td key={f.id}>{String(s.values[f.id] ?? '')}</td>
-                ))}
+                {form.fields.map((f: FieldConfig) => {
+                  const def = getFieldDefinition(f.kind);
+                  return (
+                    <td key={f.id}>
+                      {def.formatForDisplay(s.values[f.id] as never, f as never)}
+                    </td>
+                  );
+                })}
               </tr>
             ))}
           </tbody>

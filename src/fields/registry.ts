@@ -31,6 +31,7 @@ const shortTextDef: FieldDefinition<ShortTextConfig, string> = {
   validator: validateShortText,
   Renderer: ShortTextRenderer,
   ConfigPanel: ShortTextConfigPanel,
+  formatForDisplay: (value) => value ?? '',
 };
 
 const emailDef: FieldDefinition<EmailConfig, string> = {
@@ -40,6 +41,7 @@ const emailDef: FieldDefinition<EmailConfig, string> = {
   validator: validateEmail,
   Renderer: EmailRenderer,
   ConfigPanel: EmailConfigPanel,
+  formatForDisplay: (value) => value ?? '',
 };
 
 const numberDef: FieldDefinition<NumberFieldConfig, number | ''> = {
@@ -49,6 +51,7 @@ const numberDef: FieldDefinition<NumberFieldConfig, number | ''> = {
   validator: validateNumberField,
   Renderer: NumberFieldRenderer,
   ConfigPanel: NumberFieldConfigPanel,
+  formatForDisplay: (value) => (value === '' || value === undefined ? '' : String(value)),
 };
 
 // The registry erases the generic parameters of each FieldDefinition on

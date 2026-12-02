@@ -31,15 +31,20 @@ To add a new field type `Foo`, six files must be touched:
 | # | File | What goes here |
 |---|---|---|
 | 1 | `src/fields/types.ts` | Add `'foo'` to the `FIELD_KINDS` literal union |
-| 2 | `src/fields/Foo/Foo.schema.ts` | `FooConfig` type + `createDefaultFooConfig(id)` |
+| 2 | `src/fields/Foo/Foo.schema.ts` | `FooConfig` type + `createDefaultFooConfig(id)`. For compound values, also `FooValue` |
 | 3 | `src/fields/Foo/Foo.validator.ts` | Pure-function validator (see rule 2 below) |
 | 4 | `src/fields/Foo/Foo.renderer.tsx` | Runtime renderer. **No** label, error, or blur handling — those live in `FieldWrapper` |
 | 5 | `src/fields/Foo/Foo.config.tsx` | Admin config panel for builder sidebar |
-| 6 | `src/fields/registry.ts` | Import + register the `FieldDefinition<FooConfig, FooValue>` |
+| 6 | `src/fields/registry.ts` | Import + register the `FieldDefinition<FooConfig, FooValue>` **including a `formatForDisplay` function** |
 
 Miss any of these and the field either (a) will not compile, (b) will not appear
 in the palette, or (c) will render with inconsistent UX. All three failure modes
 are easy for an agent to half-fix and declare "done."
+
+**For compound value types (object-shaped values, not bare `string`/`number`)**:
+`formatForDisplay` must produce a human-readable string. A bare `String(value)`
+on an object yields `'[object Object]'` in the responses table. See
+`Currency.schema.ts` / registry entry for the reference implementation.
 
 ### 2. The validation contract
 

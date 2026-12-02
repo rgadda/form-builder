@@ -32,4 +32,8 @@ export interface FieldDefinition<TConfig extends BaseFieldConfig, TValue> {
   validator: FieldValidator<TConfig, TValue>;
   Renderer: ComponentType<FieldRendererProps<TConfig, TValue>>;
   ConfigPanel: ComponentType<FieldConfigPanelProps<TConfig>>;
+  // How a submitted value should appear in the responses table and anywhere
+  // else values are rendered outside their own input. Required for every
+  // field, especially those with compound (non-string) value types.
+  formatForDisplay: (value: TValue | undefined, config: TConfig) => string;
 }
