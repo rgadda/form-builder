@@ -4,7 +4,7 @@
 import type { FieldValidator } from '../validation/types';
 import type { ComponentType } from 'react';
 
-export const FIELD_KINDS = ['short-text', 'email', 'number', 'currency'] as const;
+export const FIELD_KINDS = ['short-text', 'email', 'number', 'currency', 'phone'] as const;
 export type FieldKind = (typeof FIELD_KINDS)[number];
 
 export interface BaseFieldConfig {

@@ -33,6 +33,14 @@ import { validateCurrency } from './Currency/Currency.validator';
 import { CurrencyRenderer } from './Currency/Currency.renderer';
 import { CurrencyConfigPanel } from './Currency/Currency.config';
 
+import {
+  createDefaultPhoneNumberConfig,
+  type PhoneNumberConfig,
+} from './PhoneNumber/PhoneNumber.schema';
+import { validatePhoneNumber } from './PhoneNumber/PhoneNumber.validator';
+import { PhoneNumberRenderer } from './PhoneNumber/PhoneNumber.renderer';
+import { PhoneNumberConfigPanel } from './PhoneNumber/PhoneNumber.config';
+
 const shortTextDef: FieldDefinition<ShortTextConfig, string> = {
   kind: 'short-text',
   displayName: 'Short text',
@@ -76,6 +84,16 @@ const currencyDef: FieldDefinition<CurrencyConfig, CurrencyValue> = {
       : `${value.amount} ${value.currency}`,
 };
 
+const phoneDef: FieldDefinition<PhoneNumberConfig, string> = {
+  kind: 'phone',
+  displayName: 'Phone number',
+  createDefault: () => createDefaultPhoneNumberConfig(crypto.randomUUID()),
+  validator: validatePhoneNumber,
+  Renderer: PhoneNumberRenderer,
+  ConfigPanel: PhoneNumberConfigPanel,
+  formatForDisplay: (value) => value ?? '',
+};
+
 // The registry erases the generic parameters of each FieldDefinition on
 // purpose — callers index by kind and treat the result opaquely. Any type
 // specificity needed inside a definition's own code is preserved by its own
@@ -87,6 +105,7 @@ const REGISTRY: Record<FieldKind, ErasedFieldDefinition> = {
   email: emailDef as unknown as ErasedFieldDefinition,
   number: numberDef as unknown as ErasedFieldDefinition,
   currency: currencyDef as unknown as ErasedFieldDefinition,
+  phone: phoneDef as unknown as ErasedFieldDefinition,
 };
 
 export function getFieldDefinition(kind: FieldKind): ErasedFieldDefinition {
