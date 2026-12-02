@@ -31,7 +31,10 @@ For each run:
 | 001 | LongText | without | `exp/001-longtext-without-skill` | PASS (6/6, demo too easy) |
 | 002 | Currency | without | `exp/002-currency-without-skill` | PARTIAL (6/6 + all contracts; missed Responses.tsx — compound value → `[object Object]`) |
 | — | *(Skill v2 landed on main — `formatForDisplay` added to `FieldDefinition`; Skill rewritten)* | — | — | — |
-| 003 | Currency | with (v2, via `@file-reference`) | `experiments/003-currency-with-skill-v2` | **PASS** — `formatForDisplay` present + 8-case validator test written. Clean A/B vs. 002. |
+| 003 | Currency | with (v2, via `@file-reference`) | `experiments/003-currency-with-skill-v2` | PASS — `formatForDisplay` + 8-case test written. Clean A/B vs. 002. |
+| — | *(Currency promoted to main as canonical compound reference; dangling pointer resolved)* | — | — | — |
+| — | *(`mcp-server/` landed on main — real stdio MCP server exposes `list_skills` + `get_skill`)* | — | — | — |
+| 004 | PhoneNumber | with (v2, via **real MCP server**) | `add-phone-number-field` | **PASS — strongest run; two-place ValidationCode rule held, no phone-lib reach, 9-case test, tool call `form-builder - get_skill(...)` observed in transcript** |
 
 ## Running theme — now with the A/B
 
@@ -47,10 +50,16 @@ contribution is in the places that the 6-place rule doesn't name — specificall
 Both deltas are directly traceable to specific lines in the Skill markdown.
 That is the clean A/B this experiment track was set up to find.
 
-**Caveat: 003 used `@file-reference`, not a real MCP server.** A proper demo
-needs a small MCP server built so the skill shows up in the `/` menu. See
-`003-currency-with-skill-v2.md` → "Next steps".
+**003's open items are now closed:**
 
-**Open Skill bug:** v2 references `CurrencyValue` as a canonical compound
-example, but it only exists on experiment branches. Either land a Currency
-reference on `main` or drop the pointer.
+- Caveat on `@file-reference` → closed. `mcp-server/` is live on main; 004 was
+  run with the real MCP server loading the Skill autonomously via tool call.
+- Dangling `CurrencyValue` pointer in the Skill → closed. Currency was
+  cherry-picked from 003's branch onto main with the missing CSS added.
+
+**Experiment 004 is the demo.** Three-word prompt, no `@file-reference`.
+Claude discovered the Skill on its own via the MCP server, read it, followed
+it in full including the two-place `ValidationCode` rule — which is the single
+convention most likely to be missed and which the Skill names explicitly.
+See `004-phone-with-mcp-skill.md` for the full grading and the four-experiment
+comparison grid.
